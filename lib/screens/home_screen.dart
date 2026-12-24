@@ -29,12 +29,20 @@ class _HomeScreenState extends State<HomeScreen> {
     _future = _load(_category);
   }
 
+  @override
+  void dispose() {
+    _service.close();
+    super.dispose();
+  }
+
   Future<List<ArticleModel>> _load(String category) {
     return _cache.putIfAbsent(category, () {
       final future = _service.fetchByCategory(category);
       // Future yang gagal dibuang dari cache supaya bisa dicoba lagi.
       future.catchError((_) {
-        _cache.remove(category);
+        if (identical(_cache[category], future)) {
+          _cache.remove(category);
+        }
         return <ArticleModel>[];
       });
       return future;

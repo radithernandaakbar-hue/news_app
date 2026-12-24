@@ -20,11 +20,17 @@ class _SearchResultScreenState extends State<SearchResultScreen> {
   @override
   void initState() {
     super.initState();
-    _future = _service.search(widget.query);
+    _future = _service.searchNews(widget.query);
+  }
+
+  @override
+  void dispose() {
+    _service.close();
+    super.dispose();
   }
 
   Future<void> _reload() async {
-    final future = _service.search(widget.query);
+    final future = _service.searchNews(widget.query);
     setState(() => _future = future);
     try {
       await future;

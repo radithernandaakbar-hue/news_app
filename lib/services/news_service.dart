@@ -16,8 +16,10 @@ class NewsService {
   Future<List<ArticleModel>> fetchByCategory(String category) =>
       _get(ApiConfig.topHeadlinesPath, {'category': category});
 
-  Future<List<ArticleModel>> search(String query) =>
+  Future<List<ArticleModel>> searchNews(String query) =>
       _get(ApiConfig.searchPath, {'q': query});
+
+  void close() => _client.close();
 
   Future<List<ArticleModel>> _get(String path, Map<String, String> params) async {
     final uri = Uri.https(ApiConfig.host, '${ApiConfig.basePath}/$path', {
